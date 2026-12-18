@@ -103,7 +103,7 @@ Neither `setup1.sh` nor `setup.sh` alters your Raspberry Pi's boot configuration
 ## Troubleshooting
 
 * **Live Diagnostics (Wizard):**
-  * Run `sudo ./setup1.sh` and select **Option 4 (View Live Diagnostics)** while your Vita is plugged in to verify `/dev/vitavideo`, ALSA audio detection, `systemd` service status, and `mpv` version.
+  * Run `sudo ./setup1.sh` and select **Option 5 (View Live Diagnostics)** while your Vita is plugged in to verify `/dev/vitavideo`, ALSA audio detection, `systemd` service status, and `mpv` version.
 * **No Audio / Crackling Sound:**
   * Verify your Vita plugin supports USB audio by plugging in the Vita and running `arecord -l` on the Pi. You should see a capture device named `vitastream` or `PSVita`.
   * If audio crackles or pops, select `40 ms` (`0.04`) in `setup1.sh` or edit `AUDIO_BUFFER="0.04"` in `/etc/vitadock.conf`.
@@ -121,7 +121,7 @@ Neither `setup1.sh` nor `setup.sh` alters your Raspberry Pi's boot configuration
 
 ## Uninstalling
 
-Run `sudo ./setup1.sh` and select **Option 5 (Uninstall VitaDock)**, or run the standalone script:
+Run `sudo ./setup1.sh` and select **Option 6 (Uninstall VitaDock)**, or run the standalone script:
 ```bash
 sudo ./uninstall.sh
 ```
