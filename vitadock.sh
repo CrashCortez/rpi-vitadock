@@ -4,7 +4,6 @@ set -euo pipefail
 VIDEO_DEV="/dev/vitavideo"
 CONF_FILE="/etc/vitadock.conf"
 
-# Defaults if /etc/vitadock.conf is missing
 SESSION_MODE="drm"
 TARGET_UID="1000"
 SCALE_FILTER="ewa_lanczossharp"
@@ -17,7 +16,6 @@ if [[ -r "$CONF_FILE" ]]; then
     source "$CONF_FILE"
 fi
 
-# Wait up to 3 seconds for the Vita's USB Audio Class device
 AUDIO_CARD=""
 for _ in {1..30}; do
     if grep -qi "vitastream" /proc/asound/cards 2>/dev/null; then

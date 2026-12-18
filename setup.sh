@@ -18,7 +18,6 @@ TOTAL_RAM_MB=$(awk '/MemTotal/ {printf "%d", $2/1024}' /proc/meminfo)
 echo "Board : ${PI_MODEL}"
 echo "RAM   : ${TOTAL_RAM_MB} MB"
 
-# Set hardware-appropriate defaults
 if [[ "$PI_MODEL" == *"Pi 5"* || "$PI_MODEL" == *"Pi 500"* ]]; then
     TIER="high"
     DEFAULT_CHOICE="1"
@@ -153,4 +152,4 @@ systemctl daemon-reload
 
 echo ""
 echo "Setup complete! Configuration saved to ${CONF_FILE}."
-echo "Re-run 'sudo ./setup.sh' anytime to switch upscaling presets."
+echo "Plug in your PS Vita to launch VitaDock automatically."
