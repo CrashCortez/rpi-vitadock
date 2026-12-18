@@ -1,0 +1,19 @@
+[Unit]
+Description=PS Vita USB Dock (mpv low-latency player)
+BindsTo=dev-vitavideo.device
+After=dev-vitavideo.device sound.target
+
+[Service]
+Type=simple
+User=pi
+Group=video
+SupplementaryGroups=audio render input
+# Uncomment and adjust the two lines below ONLY if using Raspberry Pi OS Desktop (X11/Wayland)
+# Environment=DISPLAY=:0
+# Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/local/bin/vitadock.sh
+KillSignal=SIGTERM
+TimeoutStopSec=3
+
+[Install]
+WantedBy=multi-user.target
