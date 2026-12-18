@@ -1,4 +1,4 @@
-# Raspberry Pi PS Vita USB Dock (Video + USB Audio)
+# Raspberry Pi PS Vitadock MPV (Video + USB Audio)
 
 A lightweight, plug-and-play Raspberry Pi dock setup for the PS Vita that supports both **UVC USB video** and **UAC USB audio** using `mpv`, `udev`, and `systemd`.
 
