@@ -1,0 +1,5 @@
+# Match PS Vita UVC stream (Sony Vendor ID 054c, main video capture node index 0)
+SUBSYSTEM=="video4linux", ACTION=="add", ATTR{index}=="0", ATTRS{idVendor}=="054c", \
+    SYMLINK+="vitavideo", \
+    TAG+="systemd", \
+    ENV{SYSTEMD_WANTS}="vitadock.service"
