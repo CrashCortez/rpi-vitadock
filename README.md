@@ -21,6 +21,8 @@ When you plug your PS Vita into the Raspberry Pi, `mpv` automatically installs/u
 Install an audio-enabled UVC streaming kernel plugin under `*KERNEL` in `ur0:tai/config.txt` and reboot your Vita:
 * **[VitaStream](https://github.com/devnoname120/vitastream)** (`vitastream.skprx`) *(recommended)*
 * Or an audio-enabled fork of `udcd_uvc` (`VitaUSBStream`)
+  * *Tip:* Use `vitastream_lcd_off.skprx` (Slim) or `vitastream_oled_off.skprx` (Original) to turn off the Vita's screen while docked, saving battery and preventing OLED burn-in.
+
 
 ### Raspberry Pi Hardware & OS
 * **Recommended:** Raspberry Pi 4, Pi 5, Pi 400, or Pi 500 (Raspberry Pi OS Desktop or Lite)
@@ -69,6 +71,21 @@ CSCALE_FILTER="bilinear"
 DRM_MODE="1920x1080@60"        # Capped at 1080p60 for zero-lag 2x scaling on 4K TVs
 AUDIO_BUFFER="0.02"            # Increase to 0.04 if you hear audio crackling
 ```
+## Optional Hardware Tuning (USB Power & GPU/CPU Memory)
+
+Neither `setup1.sh` nor `setup.sh` alters your Raspberry Pi's boot configuration unless you explicitly opt in. Both scripts automatically back up your active boot file (`/boot/firmware/config.txt` or `/boot/config.txt`) with a `.vitadock.bak` extension before making changes, and require a **reboot** to take effect.
+
+* **In `setup1.sh` (Wizard):** Select **Option 4 — Power & CPU/GPU Memory Tuning (Optional)**.
+* **In `setup.sh` (CLI):** Answer the optional prompt during installation (defaults to **No / Skip**).
+
+### Available Options
+* **Pi 5 High-Current USB (`usb_max_current_enable=1`):** Raises total USB port output from `600 mA` to `1.6 A` so the PS Vita charges faster while docked.
+  > **Warning:** Only enable this on a **Raspberry Pi 5** powered by the **official 27W (5.1V/5A) USB-C power supply**. Using a weaker power supply with `1.6 A` USB output enabled can cause undervoltage warnings and CPU/GPU throttling.
+* **GPU / CPU Memory Split (`gpu_mem`):**
+  * **`128 MB` (`gpu_mem=128`):** Balanced split for 512 MB / 1 GB boards (**Pi Zero 2 W**, **Pi 3B/3B+**) so `mpv` has enough video memory without starving the OS.
+  * **`256 MB` (`gpu_mem=256`):** Extra video memory for **Pi 4 / Pi 400** (2 GB+ RAM) when running sharp upscaling shaders.
+  * *(Not needed on **Pi 5**, which allocates GPU memory dynamically).*
+* **Reset to OS Defaults:** Removes both lines from `config.txt` and restores standard Raspberry Pi OS behavior.
 
 ---
 
