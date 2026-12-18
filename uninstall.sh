@@ -6,10 +6,10 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-echo "=== Removing VitaDock System Files ==="
+echo "Stopping VitaDock service..."
 systemctl stop vitadock.service 2>/dev/null || true
-systemctl disable vitadock.service 2>/dev/null || true
 
+echo "Removing system files..."
 rm -f /etc/systemd/system/vitadock.service
 rm -f /etc/udev/rules.d/99-vitadock.rules
 rm -f /usr/local/bin/vitadock.sh
@@ -19,4 +19,4 @@ udevadm control --reload-rules
 udevadm trigger
 systemctl daemon-reload
 
-echo "VitaDock has been cleanly removed."
+echo "VitaDock has been uninstalled."

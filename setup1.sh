@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $EUID -ne 0 ]]; then
-    echo "Please run with sudo: sudo ./setup.sh"
+    echo "Please run with sudo: sudo ./setup1.sh"
     exit 1
 fi
 
