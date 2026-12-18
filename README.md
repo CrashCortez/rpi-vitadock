@@ -37,7 +37,7 @@ Install an audio-enabled UVC streaming kernel plugin under `*KERNEL` in `ur0:tai
 
 1. Clone this repository onto your Raspberry Pi:
    ```bash
-   git clone https://github.com<your-username>/rpi-vitadock.git
+   git clone https://github.com/CrashCortez/rpi-vitadock.git
    cd rpi-vitadock
    ```
 
