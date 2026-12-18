@@ -18,6 +18,7 @@ TOTAL_RAM_MB=$(awk '/MemTotal/ {printf "%d", $2/1024}' /proc/meminfo)
 echo "Board : ${PI_MODEL}"
 echo "RAM   : ${TOTAL_RAM_MB} MB"
 
+# Set hardware-appropriate defaults
 if [[ "$PI_MODEL" == *"Pi 5"* || "$PI_MODEL" == *"Pi 500"* ]]; then
     TIER="high"
     DEFAULT_CHOICE="1"
@@ -135,9 +136,22 @@ DRM_MODE="${DRM_MODE}"
 AUDIO_BUFFER="0.02"
 EOF
 
-echo "=== Installing Dependencies & System Files ==="
-apt-get update && apt-get install -y mpv alsa-utils
+echo ""
+echo "=== Installing & Updating Dependencies ==="
+apt-get update
+apt-get install -y mpv alsa-utils v4l-utils
+apt-get install -y --only-upgrade mpv alsa-utils v4l-utils
 
+if ! command -v mpv >/dev/null 2>&1; then
+    echo "Error: mpv failed to install. Check your network or apt sources."
+    exit 1
+fi
+
+MPV_VERSION=$(mpv --version | head -n 1)
+echo "Installed player : ${MPV_VERSION}"
+
+echo ""
+echo "=== Installing System Files ==="
 install -m 755 vitadock.sh /usr/local/bin/vitadock.sh
 install -m 644 99-vitadock.rules /etc/udev/rules.d/99-vitadock.rules
 
@@ -152,4 +166,4 @@ systemctl daemon-reload
 
 echo ""
 echo "Setup complete! Configuration saved to ${CONF_FILE}."
-echo "Plug in your PS Vita to launch VitaDock automatically."
+echo "Re-run 'sudo ./setup.sh' anytime to switch upscaling presets."
